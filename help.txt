@@ -1,0 +1,43 @@
+1. Create and activate the offline virtual environment
+
+Windows:
+
+python -m venv venv_offline
+venv_offline\Scripts\activate
+
+
+Linux / macOS:
+
+python3 -m venv venv_offline
+source venv_offline/bin/activate
+
+
+2. Install all packages strictly offline from .whl files
+
+pip install --no-index --find-links=wheelhouse -r requirements.txt
+
+
+--no-index tells pip not to contact PyPI or the internet.
+
+--find-links=wheelhouse tells pip to install everything from your local .whl folder.
+
+
+
+python -m ipykernel install --user --name=offline_map_env --display-name="Python (Offline Map)"
+
+
+3. Launch Jupyter Notebook
+
+jupyter notebook
+
+
+offline_map_project/
+├── wheelhouse/               # All .whl files from Phase 1
+├── requirements.txt
+├── offline_map_app.py        # Application code (copy cells into Jupyter)
+├── exports/                  # Auto-created: saved report inset PNGs & CSV logs
+└── data/
+    ├── BD.txt                # Bangladesh Gazetteer
+    └── tiles/                # Offline OSM tiles: tiles/{z}/{x}/{y}.png
+
+

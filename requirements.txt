@@ -1,0 +1,8 @@
+notebook
+ipykernel
+ipyleaflet
+ipywidgets
+pandas
+geopy
+plotly
+Pillow
